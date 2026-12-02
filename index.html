@@ -93,7 +93,7 @@ function seqControls(){
 function recordCell(i,j){if(!seqPattern[i][j]){seqPattern[i][j]=1;paintCell(i,j)}}
 function seqTick(){
  if(!running)return;
- const abs=Math.floor(Math.max(0,seqNow()-seqAnchor)/seqDuration());const j=abs%seqLength;let changed=j!==seqLast;seqStep=j;seqLast=j;for(let i=0;i<4;i++){const tick=Math.floor(abs*trackCfg[i].speed);if(tick!==trackTicks[i]){trackTicks[i]=tick;const n=trackLength(i),dir=trackCfg[i].dir;trackPos[i]=dir==='reverse'?n-1-tick%n:dir==='random'?Math.floor(Math.random()*n):tick%n;trackPass[i]=Math.random()<trackCfg[i].prob;if(seqRecording&&seqTouch(i))recordCell(i,trackPos[i]);changed=true}}syncVoices();if(changed)paintCursor();
+ const abs=Math.max(0,seqNow()-seqAnchor)/seqDuration();const j=Math.floor(abs)%seqLength;let changed=j!==seqLast;seqStep=j;seqLast=j;for(let i=0;i<4;i++){const tick=Math.floor(abs*trackCfg[i].speed);if(tick!==trackTicks[i]){trackTicks[i]=tick;const n=trackLength(i),dir=trackCfg[i].dir;trackPos[i]=dir==='reverse'?n-1-tick%n:dir==='random'?Math.floor(Math.random()*n):tick%n;trackPass[i]=Math.random()<trackCfg[i].prob;if(seqRecording&&seqTouch(i))recordCell(i,trackPos[i]);changed=true}}syncVoices();if(changed){for(const k of keys)if(k.endsWith('_freq')||k.endsWith('_wave')||k==='cutoff'||k==='mix3')sendParam(k);paintCursor()}
 }
 function seqPad(i,source,on){
  if(running)seqTick();
