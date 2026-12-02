@@ -5,15 +5,96 @@
 #sequencer{margin:12px 0 16px;--voice:var(--gold)}.seqhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.seqhead h2{margin:0}.seqtools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.seqtools label{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}.seqtools input{width:70px;background:#282d25;border:1px solid var(--line);color:inherit;border-radius:5px;padding:8px;font:inherit}.seqtools button.active{background:var(--gold);color:#211b10;font-weight:bold}#seqRecord.active{background:#c45b47;color:white}#seqGrid{overflow-x:auto;padding:4px 2px 8px}.seqrow{display:grid;gap:4px;align-items:center;margin:4px 0;min-width:max-content}.seqrow button{padding:0;min-height:32px;min-width:0;touch-action:manipulation}.seqrow .pad{border-color:var(--track);color:var(--track);font:bold 13px monospace;touch-action:none;user-select:none}.seqrow .pad.held{background:var(--track);color:#151913}.seqrow .erase{font-size:11px;color:var(--muted)}.seqstep{background:#151813!important;border:1px solid #3a4035!important;border-radius:3px;position:relative}.seqstep.beat{border-left:2px solid #818675!important}.seqstep.bar{border-left:3px solid var(--gold)!important}.seqstep.filled{background:var(--track)!important;border-color:var(--track)!important}.seqstep.current{outline:2px solid #e9e5d4;outline-offset:1px}.seqrow .tracklive{box-shadow:inset 0 0 0 2px #e9e5d4}.seqnum{font:10px monospace;color:var(--muted);text-align:center}.seqnum.current{color:var(--gold);font-weight:bold}.seqhint{font-size:12px;margin:6px 0 0}.seqpulse{font:12px monospace;color:var(--gold)}.seqrow button:focus-visible{outline:2px solid white;outline-offset:2px}
 
 .expansion{margin:12px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.expansion .panel{min-width:0}.expansion h2{margin-top:0}.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px}.xrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}.xrow label{color:var(--muted);font-size:12px}.xrow input[type=number]{width:75px}.xrow input[type=number],.trackopts input[type=number]{background:#282d25;color:inherit;border:1px solid var(--line);border-radius:4px;padding:5px}.xrow button.active,.perf button.active{background:var(--gold);color:#181b15}.xrow input[type=checkbox]{accent-color:var(--gold)}.lockgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.lockgrid label{border:1px solid var(--line);border-radius:4px;padding:6px;color:var(--muted);font-size:12px}.lockgrid input{accent-color:var(--gold)}.perf{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.perf button{min-height:52px;touch-action:none;user-select:none}.perf small{display:block;font-size:10px;opacity:.75}.trackopts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0}.trackopts>div{padding:8px;border:1px solid var(--line);border-top:2px solid var(--track);border-radius:4px}.trackopts label{display:flex;align-items:center;justify-content:space-between;gap:5px;color:var(--muted);font-size:11px;margin:5px 0}.trackopts input[type=number]{width:53px}.trackopts select{padding:4px;font-size:11px;max-width:86px}.seqstep.outside{opacity:.25;cursor:default}.xnote{font-size:11px;color:var(--muted);margin:6px 0}.xstatus{font:12px monospace;color:var(--gold)}.xsummary{cursor:pointer;color:var(--gold);font:600 12px monospace;letter-spacing:.08em;padding:7px 0}.recActive{color:#ed8f7e!important}.morphline{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.xrange{width:100%;accent-color:var(--gold)}@media(max-width:850px){.expansion{grid-template-columns:1fr}.trackopts{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.mini{grid-template-columns:repeat(2,minmax(0,1fr))}.lockgrid{grid-template-columns:repeat(2,1fr)}}
-</style></head><body><main><header><h1>RELIC</h1><p>QUADRAPHONIC SOURCES / STEREO CHAOS ENGINE · RNBO</p></header>
-<div class="toolbar"><button id="start">START AUDIO</button><button id="panic" disabled>STOP NOW</button><select id="preset" aria-label="Factory preset"></select><button id="random">Randomize</button><button id="mutate">Mutate</button><button id="load">Load RNBO export</button><input type="file" id="file" accept=".json"><span id="status" role="status">Awaiting RNBO web export.</span></div>
-<canvas id="scope" width="1100" height="100" aria-label="Live waveform"></canvas><section id="voices" class="voices"></section><section id="sequencer" class="panel"><div class="seqhead"><h2>00 / Gesture sequencer</h2><span class="seqpulse" id="seqPulse">BYPASS · 1 BAR</span></div><div class="seqtools"><button id="seqEnable" aria-pressed="false">SEQUENCE OFF</button><button id="seqRecord" aria-pressed="false">● Record / overdub</button><label>Tempo <input id="seqTempo" type="number" min="30" max="240" step="1" value="100"> BPM</label><label>Length <select id="seqLength"><option value="16">1 bar</option><option value="32">2 bars</option><option value="64">4 bars</option></select></label><label>Mode <select id="seqMode"><option value="trigger" selected>Gate / play filled steps</option><option value="invert">Invert / rhythmic mute</option></select></label><button id="seqRandom">Random rhythm</button><button id="seqMutate">Mutate rhythm</button><button id="seqClear">Erase all</button></div><div id="seqGrid" aria-label="Four oscillator rhythm tracks"></div><details><summary class="xsummary">POLYMETER / TRACK SETTINGS / STEP MODULATION</summary><div class="trackopts" id="trackopts"></div><div class="xrow"><label>Step editor <select id="editTrack"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></label><label>Step <select id="editStep"></select></label><label>Pitch offset <input type="number" id="editPitch" min="-24" max="24" value="0"> st</label><label>Wave <select id="editWave"></select></label><label>Scale <select id="quantize"><option value="off">Free</option><option value="chromatic">Chromatic</option><option value="minor">Minor</option><option value="major">Major</option><option value="pentatonic">Minor pentatonic</option></select></label><label>Root <select id="quantRoot"></select></label><button id="clearLane">Clear pitch/wave lane</button></div><div class="xrow"><label>Global step <select id="globalStep"></select></label><label>Filter multiplier <input id="stepFilter" type="number" min=".1" max="4" step=".1" value="1"></label><label>Mix III <select id="stepMix"></select></label><button id="clearGlobalLane">Clear global lane</button></div><p class="xnote">Track lengths count steps within the selected grid length. Probability is evaluated once per track step. Step pitch is relative to the oscillator; scale quantization uses the selected root. The global lane follows the main clock.</p></details><p class="seqhint" id="seqHint"></p><p class="seqhint">Hold a colored pad (or keys 1–4) to perform. Arm Record to capture gestures into the current loop; click individual cells to edit. Erase clears one track or the entire loop. Sound Randomize and Mutate leave the rhythm intact.</p></section><section class="bottom"><article class="panel"><h2>01 / Interaction network</h2><div id="topology"></div><div id="routing"></div><div id="nodes" class="controls"></div><div id="motion" class="controls"></div><p>Cross FM links A↔B and C↔D. Mixing modes combine the four sources into evolving textures.</p></article><article class="panel"><h2>02 / Signal erosion & output</h2><div id="output" class="controls"></div><p>Start with low master volume. High resonance and extreme mixing modes can be abrupt.</p></article></section>
+
+/* All compact-layout rules are scoped; the existing desktop styles remain untouched. */
+#mobileQuick,#mobileVoiceTabs,#mobileNav,#mobileMore,#mobileRestore{display:none}
+body.mobile-capable:not(.mobile-ui) #mobileRestore{display:block;margin:8px 0;color:var(--gold)}
+body.mobile-ui{--mobile-nav:68px}
+body.mobile-ui main{width:100%;max-width:100%;min-width:0;padding:14px 12px calc(var(--mobile-nav) + 24px + env(safe-area-inset-bottom,0px));overflow-x:clip}
+body.mobile-ui header{padding:2px 0 12px}
+body.mobile-ui h1{font-size:40px;line-height:1;letter-spacing:.13em}
+body.mobile-ui header p{font-size:9px;letter-spacing:.06em;margin:5px 0 0}
+body.mobile-ui button,body.mobile-ui select,body.mobile-ui input[type=text],body.mobile-ui input[type=number]{min-height:44px;font-size:14px}
+body.mobile-ui input[type=range]{min-height:32px;touch-action:pan-y}
+body.mobile-ui input[type=range]::-webkit-slider-thumb{cursor:pointer}
+body.mobile-ui #mainToolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}
+body.mobile-ui #mainToolbar>*{min-width:0;max-width:100%}
+body.mobile-ui #start,body.mobile-ui #panic{font-size:14px;font-weight:700}
+body.mobile-ui #preset{grid-column:1/-1;width:100%;order:2}
+body.mobile-ui #random,body.mobile-ui #mutate{order:3}
+body.mobile-ui #load{order:4;grid-column:1/-1;display:none}
+body.mobile-ui #status{order:5;grid-column:1/-1;font-size:11px;min-height:14px}
+body.mobile-ui #scope{height:64px;display:none}
+body.mobile-ui .panel,body.mobile-ui .voice{padding:12px;min-width:0;max-width:100%}
+body.mobile-ui .panel h2{font-size:12px;margin-top:0}
+body.mobile-ui .ctl{margin:8px 0}
+body.mobile-ui .ctl label{font-size:12px;margin-bottom:2px;gap:5px}
+body.mobile-ui .ctl output{white-space:nowrap}
+body.mobile-ui .mini,body.mobile-ui .controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+body.mobile-ui #voices,body.mobile-ui #sequencer,body.mobile-ui .bottom,body.mobile-ui .expansion,body.mobile-ui #saveToolbar{display:none}
+body.mobile-ui .expansion>.panel{display:none}
+body.mobile-ui[data-mobile-tab="play"] #scope{display:block}
+body.mobile-ui[data-mobile-tab="play"] #mobileQuick{display:block;margin:10px 0}
+body.mobile-ui[data-mobile-tab="play"] .expansion{display:block}
+body.mobile-ui[data-mobile-tab="play"] .expansion>.panel:nth-child(4){display:block}
+body.mobile-ui[data-mobile-tab="voices"] #mobileVoiceTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:8px 0}
+body.mobile-ui[data-mobile-tab="voices"] #voices{display:block;margin:8px 0}
+body.mobile-ui #voices>.voice{display:none}
+body.mobile-ui[data-mobile-voice="0"] #voices>.voice:nth-child(1),body.mobile-ui[data-mobile-voice="1"] #voices>.voice:nth-child(2),body.mobile-ui[data-mobile-voice="2"] #voices>.voice:nth-child(3),body.mobile-ui[data-mobile-voice="3"] #voices>.voice:nth-child(4){display:block}
+body.mobile-ui #mobileVoiceTabs button{padding:6px 2px;border-color:var(--voice);color:var(--voice);font-family:monospace;font-weight:bold;font-size:13px}
+body.mobile-ui #mobileVoiceTabs button[aria-pressed="true"]{background:var(--voice);color:#141613}
+body.mobile-ui #voices .voicehead{margin-bottom:8px}
+body.mobile-ui[data-mobile-tab="rhythm"] #sequencer{display:block;margin:10px 0}
+body.mobile-ui .seqtools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+body.mobile-ui .seqtools>*{min-width:0;max-width:100%}
+body.mobile-ui .seqtools label{justify-content:space-between;flex-wrap:wrap;gap:4px}
+body.mobile-ui .seqtools select{width:100%;max-width:100%}
+body.mobile-ui .seqtools label:has(#seqMode){grid-column:1/-1}
+body.mobile-ui #seqGrid{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:5px 3px 12px;border:1px solid var(--line);border-radius:5px}
+body.mobile-ui .seqrow{gap:5px;grid-template-columns:72px repeat(var(--seq-mobile-count,16),30px) 52px!important}
+body.mobile-ui .seqrow button{min-height:42px;font-size:11px}
+body.mobile-ui .seqrow .pad{position:sticky;left:0;background:#282d25;z-index:2}
+body.mobile-ui .seqrow .pad.held{background:var(--track);color:#151913}
+body.mobile-ui .seqhint{font-size:11px}
+body.mobile-ui[data-mobile-tab="fx"] .bottom,body.mobile-ui[data-mobile-tab="fx"] .expansion,body.mobile-ui[data-mobile-tab="more"] .expansion{display:grid;grid-template-columns:minmax(0,1fr)}
+body.mobile-ui[data-mobile-tab="fx"] .expansion>.panel:nth-child(1),body.mobile-ui[data-mobile-tab="fx"] .expansion>.panel:nth-child(2),body.mobile-ui[data-mobile-tab="more"] .expansion>.panel:nth-child(3){display:block}
+body.mobile-ui[data-mobile-tab="more"] #saveToolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+body.mobile-ui[data-mobile-tab="more"] #saveToolbar>*{min-width:0;max-width:100%}
+body.mobile-ui[data-mobile-tab="more"] #name,body.mobile-ui[data-mobile-tab="more"] #saved{grid-column:1/-1;width:100%}
+body.mobile-ui[data-mobile-tab="more"] #load{display:block}
+body.mobile-ui[data-mobile-tab="more"] #mobileMore{display:block;margin-top:12px}
+body.mobile-ui #mobileFull{width:100%}
+body.mobile-ui .xrow{gap:6px}
+body.mobile-ui .xrow select{max-width:100%;min-width:0}
+body.mobile-ui .perf{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+body.mobile-ui .perf button{font-size:12px;min-height:65px;padding:6px 3px}
+body.mobile-ui .perf small{font-size:10px}
+body.mobile-ui .trackopts{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.mobile-ui .trackopts label{flex-wrap:wrap}
+body.mobile-ui .trackopts input[type=number],body.mobile-ui .trackopts select{min-height:40px;font-size:12px}
+body.mobile-ui .lockgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.mobile-ui .lockgrid label{min-height:42px;display:flex;align-items:center}
+body.mobile-ui .mobileSectionHead{display:flex;justify-content:space-between;align-items:center}
+body.mobile-ui .mobileSectionHead h2{margin:0}
+body.mobile-ui #mobileQuickStatus{color:var(--gold);font:11px monospace}
+body.mobile-ui #mobileQuickSliders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+body.mobile-ui #mobileQuickActions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+body.mobile-ui #mobileQuickActions button{font-size:11px;padding:6px 3px;min-height:48px}
+body.mobile-ui #mobileQuickActions button.active{background:var(--gold);color:#181b15;font-weight:bold}
+body.mobile-ui #mobileNav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;z-index:30;bottom:0;left:0;right:0;height:calc(var(--mobile-nav) + env(safe-area-inset-bottom,0px));padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));background:#1c201a;border-top:1px solid var(--line);gap:4px}
+body.mobile-ui #mobileNav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid transparent;background:none;color:var(--muted);font-size:11px;font-weight:600;padding:2px;min-width:0;min-height:44px}
+body.mobile-ui #mobileNav button span{font-size:21px;line-height:1}
+body.mobile-ui #mobileNav button[aria-current="page"]{color:var(--gold);border-color:var(--line);background:#30352a}
+@media(max-width:360px){body.mobile-ui main{padding-left:8px;padding-right:8px}body.mobile-ui .panel{padding:9px}body.mobile-ui #mobileQuickActions button{font-size:10px}}
+</style></head><body><main><header><h1>RELIC</h1><p>QUADRAPHONIC SOURCES / STEREO CHAOS ENGINE · RNBO</p></header><button id="mobileRestore" type="button">Switch to compact view</button>
+<div class="toolbar" id="mainToolbar"><button id="start">START AUDIO</button><button id="panic" disabled>STOP NOW</button><select id="preset" aria-label="Factory preset"></select><button id="random">Randomize</button><button id="mutate">Mutate</button><button id="load">Load RNBO export</button><input type="file" id="file" accept=".json"><span id="status" role="status">Awaiting RNBO web export.</span></div>
+<canvas id="scope" width="1100" height="100" aria-label="Live waveform"></canvas><section id="mobileQuick" class="panel"><div class="mobileSectionHead"><h2>Live controls</h2><span id="mobileQuickStatus">DRONE</span></div><div id="mobileQuickSliders"></div><div id="mobileQuickActions"><button data-proxy="seqEnable">Sequence off</button><button data-proxy="entropyToggle">Entropy off</button><button data-proxy="freezeToggle">Freeze texture</button></div></section><div id="mobileVoiceTabs" role="group" aria-label="Select oscillator"><button data-voice="0">OSC A</button><button data-voice="1">OSC B</button><button data-voice="2">OSC C</button><button data-voice="3">OSC D</button></div><section id="voices" class="voices"></section><section id="sequencer" class="panel"><div class="seqhead"><h2>00 / Gesture sequencer</h2><span class="seqpulse" id="seqPulse">BYPASS · 1 BAR</span></div><div class="seqtools"><button id="seqEnable" aria-pressed="false">SEQUENCE OFF</button><button id="seqRecord" aria-pressed="false">● Record / overdub</button><label>Tempo <input id="seqTempo" type="number" min="30" max="240" step="1" value="100"> BPM</label><label>Length <select id="seqLength"><option value="16">1 bar</option><option value="32">2 bars</option><option value="64">4 bars</option></select></label><label>Mode <select id="seqMode"><option value="trigger" selected>Gate / play filled steps</option><option value="invert">Invert / rhythmic mute</option></select></label><button id="seqRandom">Random rhythm</button><button id="seqMutate">Mutate rhythm</button><button id="seqClear">Erase all</button></div><div id="seqGrid" aria-label="Four oscillator rhythm tracks"></div><details><summary class="xsummary">POLYMETER / TRACK SETTINGS / STEP MODULATION</summary><div class="trackopts" id="trackopts"></div><div class="xrow"><label>Step editor <select id="editTrack"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></label><label>Step <select id="editStep"></select></label><label>Pitch offset <input type="number" id="editPitch" min="-24" max="24" value="0"> st</label><label>Wave <select id="editWave"></select></label><label>Scale <select id="quantize"><option value="off">Free</option><option value="chromatic">Chromatic</option><option value="minor">Minor</option><option value="major">Major</option><option value="pentatonic">Minor pentatonic</option></select></label><label>Root <select id="quantRoot"></select></label><button id="clearLane">Clear pitch/wave lane</button></div><div class="xrow"><label>Global step <select id="globalStep"></select></label><label>Filter multiplier <input id="stepFilter" type="number" min=".1" max="4" step=".1" value="1"></label><label>Mix III <select id="stepMix"></select></label><button id="clearGlobalLane">Clear global lane</button></div><p class="xnote">Track lengths count steps within the selected grid length. Probability is evaluated once per track step. Step pitch is relative to the oscillator; scale quantization uses the selected root. The global lane follows the main clock.</p></details><p class="seqhint" id="seqHint"></p><p class="seqhint">Hold a colored pad (or keys 1–4) to perform. Arm Record to capture gestures into the current loop; click individual cells to edit. Erase clears one track or the entire loop. Sound Randomize and Mutate leave the rhythm intact.</p></section><section class="bottom"><article class="panel"><h2>01 / Interaction network</h2><div id="topology"></div><div id="routing"></div><div id="nodes" class="controls"></div><div id="motion" class="controls"></div><p>Cross FM links A↔B and C↔D. Mixing modes combine the four sources into evolving textures.</p></article><article class="panel"><h2>02 / Signal erosion & output</h2><div id="output" class="controls"></div><p>Start with low master volume. High resonance and extreme mixing modes can be abrupt.</p></article></section>
 <section class="expansion">
 <article class="panel"><h2>03 / Echo chamber</h2><div class="mini" id="echoControls"></div><p class="xnote">Cross-feedback circulates echoes between left and right; modulation bends delay time. Feedback is bounded for stability.</p><h2>04 / Space</h2><div class="mini" id="spaceControls"></div><div class="xrow"><button id="freezeToggle">FREEZE TEXTURE</button><span class="xstatus" id="freezeStatus">LIVE</span></div><p class="xnote">Freeze loops the last two seconds of the processed sound independently of the synth. Shimmer adds an octave-up granular layer to the reverb.</p></article>
 <article class="panel"><h2>05 / Entropy</h2><div class="xrow"><button id="entropyToggle">ENTROPY OFF</button><button id="entropyNow">Evolve now</button><span class="xstatus" id="entropyStatus">IDLE</span></div><div class="mini" id="entropyControls"></div><h2>Protect from randomization / evolution</h2><div class="lockgrid" id="lockgrid"></div><p class="xnote">Locks apply to sound Randomize, Mutate and Entropy; manual controls remain editable. Rhythm can evolve if unlocked.</p><h2>06 / Modulation links</h2><div id="modlinks"></div><p class="xnote">Browser LFOs follow the oscillator LFO rates and shapes; the output follower reacts to the audible signal. Links modulate existing RNBO parameters, not audio-rate patch cables.</p></article>
 <article class="panel"><h2>07 / Preset morph</h2><div class="xrow"><button id="captureA">Capture A</button><button id="captureB">Capture B</button><select id="morphPreset" aria-label="Choose morph preset"></select><button id="presetA">Load → A</button><button id="presetB">Load → B</button></div><div class="morphline"><span id="morphALabel">A: Current</span><span id="morphBLabel">B: Ancient Machine</span></div><input class="xrange" id="morphSlider" type="range" min="0" max="100" step="1" value="0" aria-label="Preset morph"><div class="xrow"><span id="morphValue">0%</span><label>Duration <input id="morphSeconds" type="number" min="1" max="600" value="30"> sec</label><button id="morphAuto">AUTO MORPH</button></div><p class="xnote">Morph blends continuous synth and effect values; discrete waveforms/routing switch at the midpoint. Rhythm is preserved.</p></article>
 <article class="panel"><h2>08 / Performance</h2><div id="perfPads" class="perf"></div><p class="xnote">Hold a pad, release to restore. Freeze captures the texture; Void isolates the wet effects. Pads can be combined.</p><h2>09 / Stereo WAV recorder</h2><div class="xrow"><button id="recStart">● RECORD WAV</button><button id="recStop" disabled>STOP &amp; SAVE</button><span class="xstatus" id="recTime">00:00</span></div><p class="xnote">Records the final stereo output with effects, as 16-bit PCM WAV (maximum 10 minutes per take).</p></article>
-</section><div class="toolbar"><input id="name" type="text" placeholder="Name your sound"><button id="save">Save sound</button><select id="saved" aria-label="Saved sounds"></select><button id="remove">Delete selected</button><button id="download">Export sound JSON</button><button id="import">Import sound JSON</button><input type="file" id="soundfile" accept=".json"></div></main>
+</section><div class="toolbar" id="saveToolbar"><input id="name" type="text" placeholder="Name your sound"><button id="save">Save sound</button><select id="saved" aria-label="Saved sounds"></select><button id="remove">Delete selected</button><button id="download">Export sound JSON</button><button id="import">Import sound JSON</button><input type="file" id="soundfile" accept=".json"></div><section id="mobileMore" class="panel"><h2>Display</h2><button id="mobileFull" type="button">Switch to full desktop layout</button></section></main><nav id="mobileNav" aria-label="Instrument sections"><button data-tab="play"><span aria-hidden="true">◈</span>Play</button><button data-tab="voices"><span aria-hidden="true">∿</span>Voices</button><button data-tab="rhythm"><span aria-hidden="true">▦</span>Rhythm</button><button data-tab="fx"><span aria-hidden="true">≋</span>FX</button><button data-tab="more"><span aria-hidden="true">···</span>More</button></nav>
 <script>
 const $=s=>document.querySelector(s),specs={},values={},controls={};
 const add=(k,label,min,max,step,def,options=null,log=false)=>{specs[k]={label,min,max,step,def,options,log};values[k]=def};
@@ -241,4 +322,53 @@ renderSeq();seqControls();renderTrackControls();refreshStepEditors();renderMods(
 setInterval(()=>{if(!running||!ctx)return;const t=ctx.currentTime;if(morphMotion){const m=morphMotion,p=clamp((t-m.start)/(m.end-m.start),0,1);applyMorph(m.from+(m.to-m.from)*p);if(p>=1)stopMorph()}else tickEntropy(t);updateModulation();updateEffects();if(recording)$('#recTime').textContent=timeLabel(recFrames/ctx.sampleRate)},40);
 
 
+
+/* Responsive mobile presentation: one shared set of state and audio controls. */
+(function initMobileLayout(){
+ const mq=window.matchMedia('(max-width: 700px), (max-width: 960px) and (pointer: coarse)');
+ const body=document.body,nav=$('#mobileNav'),voiceTabs=$('#mobileVoiceTabs');
+ let fullOverride=false,tab='play',voice=0;
+ const tabs=Array.from(nav.querySelectorAll('[data-tab]')),voiceButtons=Array.from(voiceTabs.querySelectorAll('[data-voice]'));
+ const quickButtons=Array.from($('#mobileQuickActions').querySelectorAll('[data-proxy]'));
+ const colors=['#d8b16b','#93bd92','#89b2c5','#cb8f83'];
+ function updateQuick(){
+  if(!body.classList.contains('mobile-ui'))return;
+  for(const b of quickButtons){const orig=$('#'+b.dataset.proxy),active=orig.classList.contains('active');b.textContent=orig.textContent;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))}
+  $('#mobileQuickStatus').textContent=seqEnabled?'SEQUENCED':'DRONE';
+  $('#seqGrid').style.setProperty('--seq-mobile-count',String(seqLength));
+ }
+ function selectTab(next,scroll=true){
+  if(!tabs.some(b=>b.dataset.tab===next))return;
+  tab=next;body.dataset.mobileTab=tab;
+  for(const b of tabs){if(b.dataset.tab===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}
+  if(scroll)window.scrollTo({top:0,behavior:'instant'});
+  updateQuick();
+ }
+ function selectVoice(next){voice=next;body.dataset.mobileVoice=String(voice);for(const b of voiceButtons)b.setAttribute('aria-pressed',String(Number(b.dataset.voice)===voice))}
+ tabs.forEach(b=>b.onclick=()=>selectTab(b.dataset.tab));
+ voiceButtons.forEach((b,i)=>{b.style.setProperty('--voice',colors[i]);b.onclick=()=>selectVoice(i)});
+ quickButtons.forEach(b=>b.onclick=()=>{$('#'+b.dataset.proxy).click();updateQuick()});
+ const mirrors=[];
+ function mirror(key,label,source){
+  const isFx=source==='fx',s=isFx?fxMeta[key]:specs[key],min=isFx?s[1]:s.min,max=isFx?s[2]:s.max,step=isFx?s[3]:s.step,log=!isFx&&s.log;
+  const w=document.createElement('div'),l=document.createElement('label'),out=document.createElement('output'),input=document.createElement('input');
+  w.className='ctl';input.type='range';input.id='mobile_'+key;l.htmlFor=input.id;l.textContent=label;l.append(out);input.min=log?0:min;input.max=log?1000:max;input.step=log?1:step;input.setAttribute('aria-label',label);w.append(l,input);$('#mobileQuickSliders').append(w);
+  const sync=()=>{if(!body.classList.contains('mobile-ui'))return;const v=isFx?fx[key]:values[key];input.value=log?1000*Math.log(v/min)/Math.log(max/min):v;out.textContent=log?Math.round(v)+' Hz':Math.round(v*100)+'%'};
+  input.oninput=()=>{const v=log?min*Math.pow(max/min,Number(input.value)/1000):Number(input.value);if(isFx)setFx(key,v);else set(key,v)};
+  const collection=isFx?fxUI:controls,old=collection[key];collection[key]=(...args)=>{old?.(...args);sync()};mirrors.push(sync)
+ }
+ mirror('volume','Master','rnbo');mirror('cutoff','Filter','rnbo');mirror('delayMix','Echo','fx');mirror('reverbMix','Space','fx');
+ const watcher=new MutationObserver(updateQuick);for(const b of quickButtons)watcher.observe($('#'+b.dataset.proxy),{attributes:true,attributeFilter:['class','aria-pressed'],childList:true,subtree:true,characterData:true});watcher.observe($('#seqLength'),{attributes:true,childList:true,subtree:true});
+ // Existing renderSeq rebuilds the track rows on length or preset changes.
+ watcher.observe($('#seqGrid'),{childList:true});
+ function refreshLayout(){
+  body.classList.toggle('mobile-capable',mq.matches);
+  body.classList.toggle('mobile-ui',mq.matches&&!fullOverride);
+  if(mq.matches&&!fullOverride){selectTab(tab,false);selectVoice(voice);mirrors.forEach(fn=>fn());updateQuick()}
+ }
+ $('#mobileFull').onclick=()=>{fullOverride=true;refreshLayout();window.scrollTo(0,0)};
+ $('#mobileRestore').onclick=()=>{fullOverride=false;refreshLayout();window.scrollTo(0,0)};
+ if(mq.addEventListener)mq.addEventListener('change',refreshLayout);else mq.addListener(refreshLayout);
+ refreshLayout();
+})();
 </script></body></html>
