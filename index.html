@@ -2,10 +2,11 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RELIC — Chaotic Drone Synthesizer</title>
 <style>
 :root{color-scheme:dark;--gold:#d8b16b;--muted:#a8aa96;--line:#43473c}*{box-sizing:border-box}body{margin:0;background:#141613;color:#e5e1cf;font:14px system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:24px 16px 50px}h1{font:900 clamp(44px,8vw,78px)/.9 Georgia,serif;letter-spacing:.12em;color:var(--gold);margin:0}header{border-bottom:1px solid var(--line);padding-bottom:18px}h2{font:600 12px monospace;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}h3{color:var(--voice);margin:0;font-family:monospace}p{color:var(--muted);line-height:1.5}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:15px 0}button,select,input[type=text]{background:#282d25;color:inherit;border:1px solid var(--line);border-radius:5px;padding:9px;font:inherit}button{cursor:pointer}button:hover{border-color:var(--gold)}button:disabled{opacity:.5}#start{background:var(--gold);color:#211b10;font-weight:bold}#start.running{background:#a64d39;color:white}.voices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.panel,.voice{padding:15px;background:#20231e;border:1px solid var(--line);border-radius:8px}.voice{border-top:3px solid var(--voice)}.voicehead{display:flex;justify-content:space-between;align-items:center}.on{background:#93bd92;color:#141613}.ctl{margin:12px 0}.ctl label{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:6px}.ctl output{color:#e5e1cf;font-family:monospace}.ctl input,.ctl select{width:100%;accent-color:var(--voice,var(--gold))}.bottom{display:grid;grid-template-columns:1fr 1.25fr;gap:10px}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 14px}canvas{width:100%;height:100px;border:1px solid var(--line);background:#10140f;border-radius:5px}#status{color:var(--muted);font:12px monospace;overflow-wrap:anywhere}#routing{white-space:pre;text-align:center;font:13px monospace;color:var(--gold);background:#191c17;padding:12px}footer{color:var(--muted);font-size:12px;margin-top:18px}input[type=file]{display:none}@media(max-width:850px){.voices{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom{grid-template-columns:1fr}}@media(max-width:480px){.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.voice,.panel{padding:10px}}
+#sequencer{margin:12px 0 16px;--voice:var(--gold)}.seqhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.seqhead h2{margin:0}.seqtools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.seqtools label{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px}.seqtools input{width:70px;background:#282d25;border:1px solid var(--line);color:inherit;border-radius:5px;padding:8px;font:inherit}.seqtools button.active{background:var(--gold);color:#211b10;font-weight:bold}#seqRecord.active{background:#c45b47;color:white}#seqGrid{overflow-x:auto;padding:4px 2px 8px}.seqrow{display:grid;gap:4px;align-items:center;margin:4px 0;min-width:max-content}.seqrow button{padding:0;min-height:32px;min-width:0;touch-action:manipulation}.seqrow .pad{border-color:var(--track);color:var(--track);font:bold 13px monospace;touch-action:none;user-select:none}.seqrow .pad.held{background:var(--track);color:#151913}.seqrow .erase{font-size:11px;color:var(--muted)}.seqstep{background:#151813!important;border:1px solid #3a4035!important;border-radius:3px;position:relative}.seqstep.beat{border-left:2px solid #818675!important}.seqstep.bar{border-left:3px solid var(--gold)!important}.seqstep.filled{background:var(--track)!important;border-color:var(--track)!important}.seqstep.current{outline:2px solid #e9e5d4;outline-offset:1px}.seqrow .tracklive{box-shadow:inset 0 0 0 2px #e9e5d4}.seqnum{font:10px monospace;color:var(--muted);text-align:center}.seqnum.current{color:var(--gold);font-weight:bold}.seqhint{font-size:12px;margin:6px 0 0}.seqpulse{font:12px monospace;color:var(--gold)}.seqrow button:focus-visible{outline:2px solid white;outline-offset:2px}
 </style></head><body><main><header><h1>RELIC</h1><p>QUADRAPHONIC SOURCES / STEREO CHAOS ENGINE · RNBO</p></header>
 <div class="toolbar"><button id="start">START AUDIO</button><button id="panic" disabled>STOP NOW</button><select id="preset" aria-label="Factory preset"></select><button id="random">Randomize</button><button id="mutate">Mutate</button><button id="load">Load RNBO export</button><input type="file" id="file" accept=".json"><span id="status" role="status">Awaiting RNBO web export.</span></div>
-<canvas id="scope" width="1100" height="100" aria-label="Live waveform"></canvas><section id="voices" class="voices"></section><section class="bottom"><article class="panel"><h2>01 / Interaction network</h2><div id="topology"></div><div id="routing"></div><div id="nodes" class="controls"></div><div id="motion" class="controls"></div><p>Cross FM links A↔B and C↔D. Mixing modes combine the four sources into evolving textures.</p></article><article class="panel"><h2>02 / Signal erosion & output</h2><div id="output" class="controls"></div><p>Start with low master volume. High resonance and extreme mixing modes can be abrupt.</p></article></section>
-<div class="toolbar"><input id="name" type="text" placeholder="Name your sound"><button id="save">Save sound</button><select id="saved" aria-label="Saved sounds"></select><button id="remove">Delete selected</button><button id="download">Export sound JSON</button><button id="import">Import sound JSON</button><input type="file" id="soundfile" accept=".json"></div><footer>RELIC v0.1 · Independent instrument inspired by early digital synthesis and SOMA's Rumble of Ancient Times.</footer></main>
+<canvas id="scope" width="1100" height="100" aria-label="Live waveform"></canvas><section id="voices" class="voices"></section><section id="sequencer" class="panel"><div class="seqhead"><h2>00 / Gesture sequencer</h2><span class="seqpulse" id="seqPulse">BYPASS · 1 BAR</span></div><div class="seqtools"><button id="seqEnable" aria-pressed="false">SEQUENCE OFF</button><button id="seqRecord" aria-pressed="false">● Record / overdub</button><label>Tempo <input id="seqTempo" type="number" min="30" max="240" step="1" value="100"> BPM</label><label>Length <select id="seqLength"><option value="16">1 bar</option><option value="32">2 bars</option><option value="64">4 bars</option></select></label><label>Mode <select id="seqMode"><option value="invert">Invert / ROAT</option><option value="trigger">Trigger / gate</option></select></label><button id="seqRandom">Random rhythm</button><button id="seqMutate">Mutate rhythm</button><button id="seqClear">Erase all</button></div><div id="seqGrid" aria-label="Four oscillator rhythm tracks"></div><p class="seqhint" id="seqHint"></p><p class="seqhint">Hold a colored pad (or keys 1–4) to perform. Arm Record to capture gestures into the current loop; click individual cells to edit. Erase clears one track or the entire loop. Sound Randomize and Mutate leave the rhythm intact.</p></section><section class="bottom"><article class="panel"><h2>01 / Interaction network</h2><div id="topology"></div><div id="routing"></div><div id="nodes" class="controls"></div><div id="motion" class="controls"></div><p>Cross FM links A↔B and C↔D. Mixing modes combine the four sources into evolving textures.</p></article><article class="panel"><h2>02 / Signal erosion & output</h2><div id="output" class="controls"></div><p>Start with low master volume. High resonance and extreme mixing modes can be abrupt.</p></article></section>
+<div class="toolbar"><input id="name" type="text" placeholder="Name your sound"><button id="save">Save sound</button><select id="saved" aria-label="Saved sounds"></select><button id="remove">Delete selected</button><button id="download">Export sound JSON</button><button id="import">Import sound JSON</button><input type="file" id="soundfile" accept=".json"></div><footer>RELIC v0.2 · Independent instrument inspired by early digital synthesis and SOMA's Rumble of Ancient Times.</footer></main>
 <script>
 const $=s=>document.querySelector(s),specs={},values={},controls={};
 const add=(k,label,min,max,step,def,options=null,log=false)=>{specs[k]={label,min,max,step,def,options,log};values[k]=def};
@@ -27,25 +28,123 @@ const defaults={...values},keys=Object.keys(specs);
 let ctx,device,master,analyser,patchFile,running=false,loading=false;
 function status(msg){$('#status').textContent=msg}
 function routeText(){$('#routing').textContent=['A + B → I     C + D → II\nI + II → III','A + C → I     B + D → II\nI + II → III','A + B → I\nI + C → II\nII + D → III'][values.topology]}
-function set(k,v){const s=specs[k];if(!s||!Number.isFinite(+v))return;v=Math.min(s.max,Math.max(s.min,+v));if(s.step===1)v=Math.round(v);values[k]=v;controls[k]?.(v);if(device)device.parametersById.get(k).value=v;if(k==='topology')routeText()}
+function set(k,v){const s=specs[k];if(!s||!Number.isFinite(+v))return;v=Math.min(s.max,Math.max(s.min,+v));if(s.step===1)v=Math.round(v);values[k]=v;controls[k]?.(v);if(device){if(k.endsWith('_gate'))syncVoice(k[0]);else device.parametersById.get(k).value=v;}if(k==='topology')routeText()}
 function control(k,parent){const s=specs[k],w=document.createElement('div'),label=document.createElement('label'),out=document.createElement('output'),el=document.createElement(s.options?'select':'input');w.className='ctl';label.textContent=s.label;label.htmlFor=k;label.append(out);el.id=k;if(s.options){s.options.forEach((x,i)=>el.add(new Option(x,i)))}else{el.type='range';el.min=s.log?0:s.min;el.max=s.log?1000:s.max;el.step=s.log?1:s.step}w.append(label,el);parent.append(w);controls[k]=v=>{el.value=s.log?1000*Math.log(v/s.min)/Math.log(s.max/s.min):v;out.textContent=s.options?'':s.log?v.toFixed(v<1?3:v<100?1:0)+' Hz':s.step===1?Math.round(v):Math.round(v*100)+'%'};el.oninput=()=>set(k,s.log?s.min*Math.pow(s.max/s.min,+el.value/1000):+el.value);controls[k](values[k])}
 for(const [i,a] of [...'abcd'].entries()){const v=document.createElement('article');v.className='voice';v.style.setProperty('--voice',['#d8b16b','#93bd92','#89b2c5','#cb8f83'][i]);v.innerHTML='<div class="voicehead"><h3>OSC '+a.toUpperCase()+'</h3><button>ON</button></div>';const b=v.querySelector('button');controls[a+'_gate']=n=>{b.textContent=n?'ON':'MUTE';b.classList.toggle('on',!!n);b.setAttribute('aria-pressed',!!n)};b.onclick=()=>set(a+'_gate',1-values[a+'_gate']);controls[a+'_gate'](1);for(const k of ['freq','wave','level'])control(a+'_'+k,v);const h=document.createElement('h2');h.textContent='Low frequency oscillator';v.append(h);for(const k of ['rate','depth','shape','target'])control(a+'_'+k,v);$('#voices').append(v)}
 control('topology',$('#topology'));routeText();for(const k of ['mix1','mix2','mix3'])control(k,$('#nodes'));for(const k of ['cross','drift','width'])control(k,$('#motion'));for(const k of ['cutoff','resonance','drive','bits','hold','volume'])control(k,$('#output'));
 const presets={'Low Earth':{},'Temple of Static':{a_freq:36,b_freq:54,c_freq:73,d_freq:109,a_wave:2,b_wave:3,c_wave:6,d_wave:4,mix1:1,mix3:5,cross:.25,cutoff:640,bits:6,hold:.24,drift:.55},'Broken Transmission':{a_freq:116,b_freq:169,c_freq:277,d_freq:407,a_wave:3,b_wave:6,c_wave:4,d_wave:7,a_rate:2.1,b_rate:5.7,c_rate:.51,d_rate:1.3,a_shape:4,b_shape:2,c_shape:4,d_shape:2,a_depth:.77,b_depth:.54,c_depth:.68,d_depth:.74,mix1:4,mix2:2,mix3:3,cross:.72,topology:1,bits:4,hold:.52,cutoff:3900},'Subterranean Choir':{a_freq:41.2,b_freq:61.74,c_freq:82.4,d_freq:103.82,a_wave:0,b_wave:1,c_wave:0,d_wave:5,a_rate:.031,b_rate:.043,c_rate:.059,d_rate:.081,cross:.04,drift:.4,bits:14,hold:0,cutoff:1050,width:.85},'Mechanical Insects':{a_freq:193,b_freq:283,c_freq:492,d_freq:937,a_wave:4,b_wave:5,c_wave:3,d_wave:6,a_rate:9,b_rate:14,c_rate:2.7,d_rate:6.3,a_depth:.8,b_depth:.7,c_depth:.85,d_depth:.7,a_shape:2,b_shape:4,c_shape:3,d_shape:2,mix1:1,mix2:6,mix3:2,cross:.58,cutoff:4200,bits:8,hold:.19},'Ancient Machine':{a_freq:30,b_freq:47,c_freq:68,d_freq:91,a_wave:2,b_wave:6,c_wave:5,d_wave:3,a_rate:.18,b_rate:.27,c_rate:.085,d_rate:.37,a_depth:.48,b_depth:.55,c_depth:.47,d_depth:.63,mix1:3,mix2:6,mix3:5,topology:2,cross:.43,bits:5,hold:.38,cutoff:950,resonance:.57}};
-function apply(obj){for(const k of keys)if(k!=='play'&&Object.hasOwn(obj,k))set(k,obj[k])}
+function apply(obj){for(const k of keys)if(k!=='play'&&Object.hasOwn(obj,k))set(k,obj[k]);if(obj._sequence)restoreSequence(obj._sequence)}
 Object.keys(presets).forEach(k=>$('#preset').add(new Option(k,k)));$('#preset').onchange=e=>apply({...defaults,...presets[e.target.value],volume:values.volume});
 const rand=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)],logrand=(a,b)=>a*Math.pow(b/a,Math.random());
 $('#random').onclick=()=>{let root=logrand(24,140);for(const a of 'abcd'){set(a+'_freq',root*pick([.5,1,1.5,2,2.01,2.5,3,4.2,5.7]));set(a+'_wave',pick([0,1,2,3,4,5,6,7]));set(a+'_level',rand(.25,.8));set(a+'_gate',1);set(a+'_rate',logrand(.025,8));set(a+'_depth',rand(.12,.85));set(a+'_shape',pick([0,1,2,3,4]));set(a+'_target',pick([0,1,2]))}for(const k of ['mix1','mix2','mix3'])set(k,pick([0,0,1,2,3,4,5,6,7]));set('topology',pick([0,1,2]));set('cross',rand(.03,.7));set('drift',rand(.1,.8));set('cutoff',logrand(180,7000));set('resonance',rand(.05,.65));set('bits',pick([4,5,6,8,10,12]));set('hold',rand(0,.5));set('width',rand(.3,1));set('drive',rand(.1,.6))};
 $('#mutate').onclick=()=>{for(const a of 'abcd'){set(a+'_freq',values[a+'_freq']*Math.pow(2,rand(-2,2)/12));if(Math.random()<.6)set(a+'_rate',values[a+'_rate']*logrand(.7,1.4));if(Math.random()<.6)set(a+'_depth',values[a+'_depth']+rand(-.14,.14));if(Math.random()<.15)set(a+'_wave',pick([0,1,2,3,4,5,6,7]))}set('cutoff',values.cutoff*logrand(.7,1.4));set('cross',values.cross+rand(-.09,.09));if(Math.random()<.35)set(pick(['mix1','mix2','mix3']),pick([0,1,2,3,4,5,6,7]))};
 function loadScript(url){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=url;s.onload=resolve;s.onerror=()=>reject(Error('Could not load RNBO runtime'));document.head.append(s)})}
 async function init(){if(device)return;const Audio=window.AudioContext||window.webkitAudioContext;ctx=ctx||new Audio();await ctx.resume();let patch=patchFile;if(!patch){const r=await fetch('./export/patch.export.json');if(!r.ok)throw Error('RNBO export not yet published. Use Load RNBO export to test your exported patch.');patch=await r.json()}const version=patch?.desc?.meta?.rnboversion;if(!version||!/^\d+\.\d+\.\d+([\w.-]*)?$/.test(version))throw Error('Invalid RNBO Web Export');if(!window.RNBO)await loadScript('https://cdn.cycling74.com/rnbo/'+version+'/rnbo.min.js');const candidate=await window.RNBO.createDevice({context:ctx,patcher:patch});const missing=keys.filter(k=>!candidate.parametersById.has(k));if(missing.length)throw Error('Missing RNBO parameters: '+missing.join(', '));device=candidate;master=ctx.createGain();master.gain.value=0;analyser=ctx.createAnalyser();analyser.fftSize=2048;device.node.connect(master);master.connect(analyser);analyser.connect(ctx.destination);for(const k of keys)set(k,k==='play'?0:values[k]);draw()}
-function run(on){running=on;set('play',on?1:0);if(master){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(on?1:0,ctx.currentTime,.025)}$('#start').textContent=on?'STOP AUDIO':'START AUDIO';$('#start').classList.toggle('running',on);$('#panic').disabled=!on;status(on?'RNBO running / live':'RNBO ready / stopped')}
+function run(on){running=on;seqTransport(on);set('play',on?1:0);if(master){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(on?1:0,ctx.currentTime,.025)}$('#start').textContent=on?'STOP AUDIO':'START AUDIO';$('#start').classList.toggle('running',on);$('#panic').disabled=!on;status(on?'RNBO running / live':'RNBO ready / stopped')}
 $('#start').onclick=async()=>{if(loading)return;if(running){run(false);return}loading=true;$('#start').disabled=true;try{status('Initializing RNBO…');await init();await ctx.resume();run(true)}catch(e){status(e.message)}finally{loading=false;$('#start').disabled=false}};
 $('#panic').onclick=()=>{run(false);if(master){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setValueAtTime(0,ctx.currentTime)}};$('#load').onclick=()=>{if(device){status('Reload to switch exports.');return}$('#file').click()};$('#file').onchange=async e=>{try{patchFile=JSON.parse(await e.target.files[0].text());status('Export selected. Click START AUDIO.')}catch{status('Could not read RNBO export.')}};
 function draw(){const c=$('#scope'),g=c.getContext('2d'),data=new Float32Array(analyser.fftSize);function frame(){analyser.getFloatTimeDomainData(data);g.fillStyle='#10140f';g.fillRect(0,0,c.width,c.height);g.strokeStyle='#93bd92';g.beginPath();for(let i=0;i<data.length;i++){let x=i/(data.length-1)*c.width,y=c.height/2-data[i]*c.height*1.2;if(i===0)g.moveTo(x,y);else g.lineTo(x,y)}g.stroke();requestAnimationFrame(frame)}frame()}
-const snapshot=()=>Object.fromEntries(keys.filter(k=>k!=='play').map(k=>[k,values[k]]));function saved(){try{return JSON.parse(localStorage.getItem('relic-presets-v1')||'{}')}catch{return {}}}function refresh(){const s=$('#saved');s.replaceChildren(new Option('Recall saved sound…',''));Object.keys(saved()).sort().forEach(n=>s.add(new Option(n,n)))}refresh();
+const snapshot=()=>({...Object.fromEntries(keys.filter(k=>k!=='play').map(k=>[k,values[k]])),_sequence:sequenceSnapshot()});function saved(){try{return JSON.parse(localStorage.getItem('relic-presets-v1')||'{}')}catch{return {}}}function refresh(){const s=$('#saved');s.replaceChildren(new Option('Recall saved sound…',''));Object.keys(saved()).sort().forEach(n=>s.add(new Option(n,n)))}refresh();
 $('#save').onclick=()=>{const n=$('#name').value.trim();if(!n){status('Enter a sound name.');return}try{const s=saved();Object.defineProperty(s,n,{value:snapshot(),enumerable:true,configurable:true,writable:true});localStorage.setItem('relic-presets-v1',JSON.stringify(s));refresh();$('#saved').value=n;status('Saved '+n)}catch{status('Browser storage unavailable. Export sound JSON instead.')}};
 $('#saved').onchange=e=>{const n=e.target.value,s=saved();if(n&&Object.hasOwn(s,n)){apply(s[n]);$('#name').value=n}};$('#remove').onclick=()=>{try{const s=saved();delete s[$('#saved').value];localStorage.setItem('relic-presets-v1',JSON.stringify(s));refresh()}catch{status('Could not delete sound.')}};
 $('#download').onclick=()=>{const n=$('#name').value.trim()||'relic-sound',u=URL.createObjectURL(new Blob([JSON.stringify({name:n,values:snapshot()},null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=n.replace(/[^a-z0-9_-]/gi,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 $('#import').onclick=()=>$('#soundfile').click();$('#soundfile').onchange=async e=>{try{const obj=JSON.parse(await e.target.files[0].text());if(!obj.values||!Object.keys(obj.values).some(k=>keys.includes(k)))throw Error();apply(obj.values);$('#name').value=String(obj.name||'Imported sound');status('Sound imported.')}catch{status('Not a RELIC sound file.')}};
+
+/* Gesture sequencer: stored cells describe pad touches, not pitches.
+   Separate manual latch and effective gate keep presets and Randomize independent. */
+const seqTracks=[...'abcd'],seqColors=['#d8b16b','#93bd92','#89b2c5','#cb8f83'];
+const starter=[[0,1,8],[4,5,12],[2,6,10,14],[3,7,11,15]];
+let seqPattern=starter.map(row=>Array.from({length:64},(_,i)=>row.includes(i%16)?1:0));
+let seqEnabled=false,seqRecording=false,seqBpm=100,seqLength=16,seqMode='invert',seqAnchor=0,seqStep=0,seqLast=-1,seqTimer=null;
+let seqCells=[],seqNums=[],seqPads=[],seqHeld=seqTracks.map(()=>new Set()),gateCache={};
+const seqNow=()=>ctx?ctx.currentTime*1000:0;
+const seqDuration=()=>60000/(seqBpm*4);
+const seqIndex=()=>Math.floor(Math.max(0,seqNow()-seqAnchor)/seqDuration())%seqLength;
+function seqTouch(i){return seqHeld[i].size>0}
+function syncVoice(a){
+ if(!device)return;
+ const i=seqTracks.indexOf(a),base=!!values[a+'_gate'],touch=seqTouch(i),playing=running&&seqEnabled,active=playing&&!!seqPattern[i][seqStep];
+ const gesture=touch||active;
+ const gate=+(playing&&seqMode==='trigger'?(base&&gesture):(base!==gesture));
+ if(gateCache[a]!==gate){device.parametersById.get(a+'_gate').value=gate;gateCache[a]=gate}
+ if(seqPads[i])seqPads[i].classList.toggle('tracklive',!!gate&&running);
+}
+function syncVoices(){seqTracks.forEach(syncVoice)}
+function paintCell(i,j){const b=seqCells[i]?.[j];if(b){b.classList.toggle('filled',!!seqPattern[i][j]);b.setAttribute('aria-pressed',!!seqPattern[i][j])}}
+function paintCursor(){
+ for(let j=0;j<seqLength;j++){let now=running&&seqStep===j;seqNums[j]?.classList.toggle('current',now);for(let i=0;i<4;i++)seqCells[i]?.[j]?.classList.toggle('current',now)}
+ $('#seqPulse').textContent=(seqEnabled?'LOOP':'BYPASS')+' · '+(seqLength/16)+' BAR'+(seqLength===16?'':'S')+(running?' · '+(Math.floor(seqStep/16)+1)+'.'+(Math.floor(seqStep%16/4)+1)+'.'+(seqStep%4+1):'');
+}
+function paintSeq(){for(let i=0;i<4;i++)for(let j=0;j<seqLength;j++)paintCell(i,j);paintCursor()}
+function seqControls(){
+ $('#seqEnable').textContent=seqEnabled?'SEQUENCE ON':'SEQUENCE OFF';$('#seqEnable').classList.toggle('active',seqEnabled);$('#seqEnable').setAttribute('aria-pressed',seqEnabled);
+ $('#seqRecord').classList.toggle('active',seqRecording);$('#seqRecord').setAttribute('aria-pressed',seqRecording);
+ $('#seqTempo').value=seqBpm;$('#seqLength').value=seqLength;$('#seqMode').value=seqMode;
+ $('#seqHint').textContent=seqMode==='invert'?'INVERT: filled cells reverse the oscillator latch (ON becomes silent, MUTE becomes audible). Empty cells preserve the drone.':'TRIGGER: filled cells sound the enabled oscillator; empty cells are silent. MUTE disables that track.';
+ paintCursor();
+}
+function recordCell(i,j){if(!seqPattern[i][j]){seqPattern[i][j]=1;paintCell(i,j)}}
+function seqTick(){
+ if(!running)return;
+ const j=seqIndex();if(j===seqLast)return;
+ seqStep=j;seqLast=j;
+ if(seqRecording)for(let i=0;i<4;i++)if(seqTouch(i))recordCell(i,j);
+ syncVoices();paintCursor();
+}
+function seqPad(i,source,on){
+ if(running)seqTick();
+ if(on)seqHeld[i].add(source);else seqHeld[i].delete(source);
+ if(on&&running&&seqRecording)recordCell(i,seqStep);
+ seqPads[i]?.classList.toggle('held',seqTouch(i));syncVoice(seqTracks[i]);
+}
+function releasePads(){for(let i=0;i<4;i++){seqHeld[i].clear();seqPads[i]?.classList.remove('held')}syncVoices()}
+function seqTransport(on){
+ if(seqTimer!==null){clearInterval(seqTimer);seqTimer=null}
+ seqStep=0;seqLast=-1;seqAnchor=seqNow();releasePads();
+ if(on){seqTick();seqTimer=setInterval(seqTick,8)}
+ else {seqRecording=false;syncVoices();seqControls()}
+ paintCursor();
+}
+function renderSeq(){
+ releasePads();
+ const grid=$('#seqGrid');grid.replaceChildren();seqCells=[];seqNums=[];seqPads=[];
+ const columns='76px repeat('+seqLength+',minmax(24px,1fr)) 52px';
+ const makeRow=()=>{const row=document.createElement('div');row.className='seqrow';row.style.gridTemplateColumns=columns;row.style.width='100%';return row};
+ const header=makeRow();header.append(document.createElement('span'));
+ for(let j=0;j<seqLength;j++){const n=document.createElement('span');n.className='seqnum';n.textContent=j%4===0?(Math.floor(j/16)+1)+'.'+(Math.floor(j%16/4)+1):'·';seqNums.push(n);header.append(n)}header.append(document.createElement('span'));grid.append(header);
+ for(let i=0;i<4;i++){
+  const row=makeRow();row.style.setProperty('--track',seqColors[i]);const a=seqTracks[i];
+  const pad=document.createElement('button');pad.className='pad';pad.textContent='PAD '+a.toUpperCase()+' / '+(i+1);pad.setAttribute('aria-label','Hold oscillator '+a.toUpperCase()+' pad');seqPads.push(pad);row.append(pad);
+  pad.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();pad.setPointerCapture(e.pointerId);seqPad(i,'pointer'+e.pointerId,true)});
+  for(const event of ['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(event,e=>seqPad(i,'pointer'+e.pointerId,false));
+  pad.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)seqPad(i,'buttonkey',true)}});
+  pad.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();seqPad(i,'buttonkey',false)}});
+  pad.addEventListener('blur',()=>seqPad(i,'buttonkey',false));
+  const cells=[];seqCells.push(cells);
+  for(let j=0;j<seqLength;j++){const b=document.createElement('button');b.className='seqstep'+(j%16===0?' bar':j%4===0?' beat':'');b.setAttribute('aria-label','Oscillator '+a.toUpperCase()+', step '+(j+1));b.onclick=()=>{seqPattern[i][j]=1-seqPattern[i][j];paintCell(i,j);syncVoice(a)};cells.push(b);row.append(b);paintCell(i,j)}
+  const erase=document.createElement('button');erase.className='erase';erase.textContent='Erase';erase.setAttribute('aria-label','Erase oscillator '+a.toUpperCase()+' rhythm');erase.onclick=()=>{seqPattern[i].fill(0);paintSeq();syncVoices()};row.append(erase);grid.append(row);
+ }
+ syncVoices();paintCursor();
+}
+function setSequenceEnabled(on){seqEnabled=!!on;if(!on)seqRecording=false;if(running)seqTick();seqControls();syncVoices()}
+$('#seqEnable').onclick=()=>setSequenceEnabled(!seqEnabled);
+$('#seqRecord').onclick=()=>{if(!running){status('Start audio before recording gestures.');return}if(!seqEnabled)setSequenceEnabled(true);seqRecording=!seqRecording;seqControls()};
+$('#seqTempo').onchange=e=>{const n=Number(e.target.value);if(Number.isFinite(n)&&n>=30&&n<=240){const phase=running?(seqNow()-seqAnchor)/seqDuration():0;seqBpm=Math.round(n);if(running)seqAnchor=seqNow()-phase*seqDuration()}seqControls()};
+$('#seqLength').onchange=e=>{seqLength=Number(e.target.value);seqStep=running?seqIndex():0;seqLast=-1;renderSeq();seqControls();if(running)seqTick()};
+$('#seqMode').onchange=e=>{seqMode=e.target.value;seqControls();syncVoices()};
+$('#seqClear').onclick=()=>{seqPattern.forEach(row=>row.fill(0));paintSeq();syncVoices()};
+$('#seqRandom').onclick=()=>{for(let i=0;i<4;i++){const density=.15+Math.random()*.45;for(let j=0;j<seqLength;j++)seqPattern[i][j]=+(Math.random()<density);if(!seqPattern[i].slice(0,seqLength).some(Boolean))seqPattern[i][Math.floor(Math.random()*seqLength)]=1}paintSeq();syncVoices()};
+$('#seqMutate').onclick=()=>{for(let i=0;i<4;i++){const changes=Math.max(1,Math.round(seqLength*.10));for(let k=0;k<changes;k++){const j=Math.floor(Math.random()*seqLength);seqPattern[i][j]=1-seqPattern[i][j]}}paintSeq();syncVoices()};
+window.addEventListener('keydown',e=>{if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName||'')||e.target?.isContentEditable)return;if(/^[1-4]$/.test(e.key)){e.preventDefault();seqPad(+e.key-1,'keyboard',true)}});
+window.addEventListener('keyup',e=>{if(/^[1-4]$/.test(e.key))seqPad(+e.key-1,'keyboard',false)});
+window.addEventListener('blur',releasePads);document.addEventListener('visibilitychange',()=>{if(document.hidden)releasePads()});
+function sequenceSnapshot(){return {enabled:seqEnabled,bpm:seqBpm,length:seqLength,mode:seqMode,pattern:seqPattern.map(row=>row.slice())}}
+function restoreSequence(s){
+ if(!s||!Array.isArray(s.pattern)||s.pattern.length!==4||!s.pattern.every(Array.isArray))return;
+ seqPattern=s.pattern.map(row=>Array.from({length:64},(_,j)=>+(row[j]===1||row[j]===true)));
+ seqBpm=Number.isFinite(s.bpm)?Math.min(240,Math.max(30,Math.round(s.bpm))):100;seqLength=[16,32,64].includes(s.length)?s.length:16;seqMode=s.mode==='trigger'?'trigger':'invert';seqEnabled=s.enabled===true;seqRecording=false;
+ seqAnchor=seqNow();seqStep=0;seqLast=-1;renderSeq();seqControls();syncVoices();if(running)seqTick();
+}
+renderSeq();seqControls();
+
 </script></body></html>
